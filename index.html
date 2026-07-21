@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Zone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شاشة تسجيل الدخول والتحقق -->
+    <div id="authScreen" class="auth-container">
+        <div class="auth-card">
+            <h2>مرحباً بك في Focus Zone</h2>
+            <p>الرجاء تسجيل الدخول للمتابعة</p>
+            
+            <div id="step1">
+                <input type="text" id="usernameInput" placeholder="اسم المستخدم">
+                <input type="email" id="emailInput" placeholder="البريد الإلكتروني">
+                <button id="sendCodeBtn" class="main-btn">إرسال كود التحقق</button>
+            </div>
+
+            <div id="step2" class="hidden">
+                <p class="code-sent-text">تم إرسال كود التحقق إلى بريدك الإلكتروني</p>
+                <input type="text" id="verificationInput" placeholder="أدخل كود التحقق (أو اكتب 1234 للتجربة)">
+                <button id="verifyBtn" class="main-btn">تحقق ودخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي (يظهر بعد تسجيل الدخول) -->
+    <div id="appScreen" class="app-container hidden">
+        
+        <!-- الشريط العلوي -->
+        <header class="app-header">
+            <div class="user-profile" id="profileBtn">
+                <img id="userAvatar" src="" alt="صورة الحساب">
+                <span id="displayUsername">المستخدم</span>
+            </div>
+            <h1>Focus Zone</h1>
+        </header>
+
+        <!-- لوحة اختيار الصور الشخصية (مخفية حتى يتم الضغط على الحساب) -->
+        <div id="avatarModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>اختر صورة الحساب (10 صور متاحة)</h3>
+                <div class="avatars-grid" id="avatarsGrid"></div>
+                <button id="closeModalBtn" class="sec-btn">إغلاق</button>
+            </div>
+        </div>
+
+        <!-- محتوى المربعات الثلاثة الرئيسية -->
+        <div class="dashboard-grid">
+            
+            <!-- المربع الأول: المؤقتات (التركيز والراحة) -->
+            <div class="card">
+                <h2>مؤقت التركيز والراحة</h2>
+                <div class="timer-config">
+                    <label>اختر وقت التركيز (بالدقائق):</label>
+                    <select id="focusDurationSelect">
+                        <option value="15">15 دقيقة</option>
+                        <option value="25" selected>25 دقيقة</option>
+                        <option value="45">45 دقيقة</option>
+                        <option value="60">60 دقيقة</option>
+                    </select>
+                </div>
+                
+                <div class="timers-display-box">
+                    <div class="timer-box">
+                        <span>التركيز</span>
+                        <div id="focusTimer" class="time">25:00</div>
+                    </div>
+                    <div class="timer-box">
+                        <span>الراحة</span>
+                        <div id="breakTimer" class="time">05:00</div>
+                    </div>
+                </div>
+
+                <div class="timer-buttons">
+                    <button id="startTimerBtn" class="main-btn">ابدأ</button>
+                    <button id="pauseTimerBtn" class="sec-btn">إيقاف مؤقت</button>
+                    <button id="resetTimerBtn" class="sec-btn">إعادة ضبط</button>
+                </div>
+            </div>
+
+            <!-- المربع الثاني: أصوات الخلفية (المطر، الرياح، الحطب، الموج) -->
+            <div class="card">
+                <h2>أصوات الاسترخاء</h2>
+                <p class="card-desc">اختر الصوت المناسب لجلسة تركيزك:</p>
+                <div class="sound-buttons">
+                    <button class="sound-btn" data-sound="rain">🌧️ مطر</button>
+                    <button class="sound-btn" data-sound="wind">💨 رياح</button>
+                    <button class="sound-btn" data-sound="fire">🔥 حطب</button>
+                    <button class="sound-btn" data-sound="waves">🌊 موج</button>
+                </div>
+                <audio id="audioPlayer" loop></audio>
+            </div>
+
+            <!-- المربع الثالث: الستريك (Streak) -->
+            <div class="card streak-card">
+                <h2>أيام التزامك (Streak)</h2>
+                <div class="streak-circle">
+                    <span id="streakCount">1</span>
+                    <p>أيام متتالية</p>
+                </div>
+                <p class="streak-msg">ممتاز! استمر في الدخول يومياً للحفاظ على الستريك.</p>
+            </div>
+
+        </div>
+
+        <!-- أسفل الموقع: الهيلب، الكونتاكت، البرايفسي -->
+        <footer class="app-footer">
+            <a href="#" id="helpLink">المساعدة (Help)</a>
+            <a href="#" id="contactLink">اتصل بنا (Contact)</a>
+            <a href="#" id="privacyLink">سياسة الخصوصية (Privacy & Policy)</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
